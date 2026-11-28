@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10111b">
+  <title>Персонажный кликер</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10111b; --panel:#1b1d2b; --muted:#a9adc1; --white:#f7f7ff; --accent:#8b7cff; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; padding:24px 16px 36px;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--white);
+      background: radial-gradient(ellipse at 50% -10%, #34305d 0%, #171827 42%, #0d0e16 100%);
+    }
+    .wrap { width:min(920px,100%); margin:0 auto; }
+    header { text-align:center; margin:4px 0 22px; }
+    .eyebrow { color:#b9b2ff; font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { margin:7px 0 5px; font-size:clamp(28px,6vw,42px); line-height:1.05; }
+    .sub { margin:0; color:var(--muted); font-size:14px; }
+    .score {
+      display:flex; justify-content:center; align-items:center; gap:10px;
+      width:max-content; max-width:100%; margin:18px auto 24px; padding:11px 20px;
+      border:1px solid #ffffff20; border-radius:18px; background:#ffffff0b;
+      box-shadow:0 10px 35px #0003;
+    }
+    .score .number { font-size:28px; font-weight:900; font-variant-numeric:tabular-nums; }
+    .score .label { color:var(--muted); font-size:12px; line-height:1.2; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card {
+      min-width:0; overflow:hidden; border-radius:22px; padding:10px;
+      background:linear-gradient(160deg,#292b40,#191b29);
+      border:1px solid #ffffff1b; box-shadow:0 14px 35px #0004;
+    }
+    .portrait {
+      height:clamp(170px,32vw,300px); border-radius:15px; overflow:hidden;
+      background:linear-gradient(145deg,#45406e,#25283b);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .portrait img { width:100%; height:100%; object-fit:cover; display:block; }
+    .card:nth-child(2) .portrait img { object-fit:cover; }
+    .name { margin:12px 3px 2px; font-size:clamp(16px,2.5vw,21px); font-weight:850; }
+    .count { margin:0 3px 12px; color:var(--muted); font-size:13px; }
+    button {
+      appearance:none; border:0; width:100%; padding:13px 8px; border-radius:13px;
+      color:white; font:800 14px system-ui; cursor:pointer;
+      background:linear-gradient(135deg,#8274ff,#6252db);
+      box-shadow:0 5px 0 #4539a5,0 9px 18px #0004;
+      transition:transform .12s,filter .12s,opacity .12s,box-shadow .12s;
+      touch-action:manipulation;
+    }
+    button:active, button.pressed { transform:translateY(4px) scale(.97); box-shadow:0 1px 0 #4539a5,0 4px 10px #0004; filter:brightness(1.15); }
+    button:disabled { cursor:wait; opacity:.62; filter:saturate(.65); }
+    .hint { margin:20px auto 0; text-align:center; color:var(--muted); font-size:12px; max-width:560px; }
+    .status { min-height:20px; margin-top:7px; color:#c8c3ff; font-size:12px; text-align:center; }
+    @media(max-width:600px) {
+      body { padding:18px 10px 28px; }
+      .grid { gap:8px; }
+      .card { padding:7px; border-radius:17px; }
+      .portrait { height:clamp(145px,43vw,230px); border-radius:12px; }
+      .name { font-size:15px; }
+      .count { font-size:11px; }
+      button { font-size:12px; padding:12px 4px; }
+    }
+    @media(max-width:370px) {
+      .grid { grid-template-columns:1fr; }
+      .portrait { height:250px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">мини-игра • кликер</div>
+      <h1>Кто сегодня главный?</h1>
+      <p class="sub">Выбирай персонажа и нажимай на кнопку</p>
+    </header>
+
+    <section class="score" aria-live="polite">
+      <div class="number" id="total">0</div>
+      <div class="label">ВСЕГО<br>НАЖАТИЙ</div>
+    </section>
+
+    <section class="grid" aria-label="Персонажи">
+      <article class="card">
+        <div class="portrait"><img src="assets/koch-bratan.jpg" alt="Коч братан"></div>
+        <div class="name">Коч братан</div>
+        <p class="count">Нажатий: <b id="count-0">0</b></p>
+        <button type="button" data-index="0">НАЖАТЬ</button>
+      </article>
+      <article class="card">
+        <div class="portrait"><img src="assets/bob.webp" alt="Боб"></div>
+        <div class="name">Боб</div>
+        <p class="count">Нажатий: <b id="count-1">0</b></p>
+        <button type="button" data-index="1">НАЖАТЬ</button>
+      </article>
+      <article class="card">
+        <div class="portrait"><img src="assets/golda.jpg" alt="Голда"></div>
+        <div class="name">Голда</div>
+        <p class="count">Нажатий: <b id="count-2">0</b></p>
+        <button type="button" data-index="2">НАЖАТЬ</button>
+      </article>
+    </section>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="hint">После нажатия кнопка этого персонажа заблокируется до конца звука. Других персонажей можно нажимать независимо.</p>
+  </main>
+
+  <script>
+    const characters = [
+      { name: "Коч братан", sound: "assets/koch-bratan.mp3" },
+      { name: "Боб", sound: "assets/bob.mp3" },
+      { name: "Голда", sound: "assets/golda.mp3" }
+    ];
+    const audio = characters.map(c => new Audio(c.sound));
+    const counts = [0, 0, 0];
+    const locked = [false, false, false];
+    let total = 0;
+
+    const totalEl = document.getElementById("total");
+    const statusEl = document.getElementById("status");
+    const buttons = [...document.querySelectorAll("button[data-index]")];
+
+    buttons.forEach(button => {
+      button.addEventListener("click", async () => {
+        const i = Number(button.dataset.index);
+        if (locked[i]) return;
+
+        locked[i] = true;
+        button.disabled = true;
+        button.classList.add("pressed");
+        total++;
+        counts[i]++;
+        totalEl.textContent = total;
+        document.getElementById(`count-${i}`).textContent = counts[i];
+        statusEl.textContent = `Играет: ${characters[i].name}`;
+
+        const player = audio[i];
+        player.pause();
+        player.currentTime = 0;
+
+        const unlock = () => {
+          locked[i] = false;
+          button.disabled = false;
+          button.classList.remove("pressed");
+          if (!locked.some(Boolean)) statusEl.textContent = "";
+        };
+        player.addEventListener("ended", unlock, { once: true });
+        player.addEventListener("error", unlock, { once: true });
+
+        try {
+          await player.play();
+        } catch (e) {
+          unlock();
+          statusEl.textContent = "Не удалось воспроизвести звук. Проверь аудиофайл.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
