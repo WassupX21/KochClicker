@@ -84,19 +84,19 @@
 
     <section class="grid" aria-label="Персонажи">
       <article class="card">
-        <div class="portrait"><img src="assets/koch-bratan.jpg" alt="Коч братан"></div>
+        <div class="portrait"><img src="koch-bratan.jpg" alt="Коч братан"></div>
         <div class="name">Коч братан</div>
         <p class="count">Нажатий: <b id="count-0">0</b></p>
         <button type="button" data-index="0">НАЖАТЬ</button>
       </article>
       <article class="card">
-        <div class="portrait"><img src="assets/bob.webp" alt="Боб"></div>
+        <div class="portrait"><img src="bob.webp" alt="Боб"></div>
         <div class="name">Боб</div>
         <p class="count">Нажатий: <b id="count-1">0</b></p>
         <button type="button" data-index="1">НАЖАТЬ</button>
       </article>
       <article class="card">
-        <div class="portrait"><img src="assets/golda.jpg" alt="Голда"></div>
+        <div class="portrait"><img src="golda.jpg" alt="Голда"></div>
         <div class="name">Голда</div>
         <p class="count">Нажатий: <b id="count-2">0</b></p>
         <button type="button" data-index="2">НАЖАТЬ</button>
@@ -108,9 +108,9 @@
 
   <script>
     const characters = [
-      { name: "Коч братан", sound: "assets/koch-bratan.mp3" },
-      { name: "Боб", sound: "assets/bob.mp3" },
-      { name: "Голда", sound: "assets/golda.mp3" }
+      { name: "Коч братан", sound: "koch-bratan.mp3" },
+      { name: "Боб", sound: "bob.mp3" },
+      { name: "Голда", sound: "golda.mp3" }
     ];
     const audio = characters.map(c => new Audio(c.sound));
     const counts = [0, 0, 0];
